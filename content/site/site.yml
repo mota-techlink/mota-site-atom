@@ -9,7 +9,10 @@ contact:
   email: contract@motaiot.com
   toMail: harling@motaiot.com
   phone: "+1 (917) 310-2808"
-  address: 1329 Willoughby Ave Brooklyn, NY 11237-3177, USA
+  address: |-
+    1329 Willoughby Ave
+    Suite 231. Brooklyn.
+    New York 11237
 google_map:
   mapCoordinates:
     lat: 40.7065032

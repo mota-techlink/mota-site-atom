@@ -18,7 +18,7 @@ export function OrganizationJsonLd() {
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: siteConfig.contact.address,
+      streetAddress: siteConfig.contact.address.replace(/\.\s*\n/g, '. ').replace(/\n+/g, ', '),
     },
     sameAs: [
       siteConfig.links.twitter,

@@ -60,7 +60,7 @@ export async function SiteFooter({ className }: { className?: string }) {
             </Link>
             <p className="mt-4 text-md  text-muted-foreground max-w-xs mx-auto lg:mx-0 lg:pl-[10%]">
               <a href={`tel:${siteConfig.contact.phone}`} className="hover:underline">{siteConfig.contact.phone}</a><br />
-              <a href={siteConfig.google_map.mapURL} target="_blank" rel="noreferrer" className="hover:underline">
+              <a href={siteConfig.google_map.mapURL} target="_blank" rel="noreferrer" className="hover:underline whitespace-pre-line">
                 {siteConfig.contact.address}
               </a>
             </p>
