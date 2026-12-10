@@ -217,7 +217,7 @@ const STYLES = `
 .mtl-cta{display:grid;justify-items:center;gap:clamp(12px,1.8vh,22px);text-align:center;max-width:1100px;margin-inline:auto}
 .mtl-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);width:100%;max-width:920px;padding-top:clamp(10px,1.6vh,18px);border-top:1px solid var(--line);text-align:left}
 .mtl-contact b{display:block;color:var(--accent);font-size:.74em;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3em}
-.mtl-contact span,.mtl-contact a{color:var(--muted);font-size:.86em;line-height:1.4}
+.mtl-contact span,.mtl-contact a{color:var(--muted);font-size:.86em;line-height:1.4;white-space:pre-line}
 .mtl-contact a{color:var(--accent);font-weight:700;text-decoration:none}
 .mtl-cta-art{width:min(100%,330px);height:auto;border-radius:18px;opacity:.95}
 
