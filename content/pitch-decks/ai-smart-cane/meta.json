@@ -1,0 +1,12 @@
+{
+  "title": "AI Smart Cane",
+  "slug": "ai-smart-cane",
+  "description": "A multimodal AI mobility system combining a camera headset, smart cane and edge processor for safer walking.",
+  "author": "MOTA",
+  "date": "2026-12-18",
+  "status": "published",
+  "access": "public",
+  "previewSlides": 16,
+  "defaultTransition": "slide",
+  "tags": ["ai", "smart-cane", "assistive-tech", "computer-vision", "openpilot", "edge-ai"]
+}
