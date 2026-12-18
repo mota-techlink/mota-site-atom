@@ -99,6 +99,16 @@ const STYLES = `
   flex-direction:column;
   justify-content:flex-start;
 }
+/* From the data story onward, center compact compositions without pushing
+   dense slides above the viewport when their content needs to scroll. */
+.ed-section-8 .msc-stage,
+.ed-section-9 .msc-stage,
+.ed-section-10 .msc-stage,
+.ed-section-11 .msc-stage,
+.ed-section-12 .msc-stage,
+.ed-section-13 .msc-stage,
+.ed-section-14 .msc-stage,
+.ed-section-15 .msc-stage{justify-content:safe center}
 .msc-heading{position:relative;max-width:62rem;margin-bottom:clamp(1rem,2.4vh,1.9rem)}
 .msc-badge,.msc-kicker{display:inline-flex;color:var(--cyan-soft);font-size:.66rem;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
 .msc-badge{align-items:center;gap:.6rem;margin-bottom:clamp(.45rem,1.3vh,.9rem)}
@@ -595,7 +605,7 @@ const STYLES = `
 }
 /* Large presentation canvases need a larger type scale and a centered stage. */
 @media(min-width:2560px){
-  .msc-stage{width:min(92%,110rem);min-height:84.75%;padding-top:4rem;padding-bottom:3rem;justify-content:center;zoom:1.18}
+  .msc-stage{width:min(92%,110rem);min-height:84.75%;padding-top:4rem;padding-bottom:3rem;justify-content:safe center;zoom:1.18}
   .msc-heading{max-width:76rem;margin-bottom:1.5rem}
   .msc-heading h1{font-size:clamp(3.2rem,4.7vw,5.8rem)}
   .msc-heading h2{font-size:clamp(2.7rem,3.8vw,4.5rem)}
