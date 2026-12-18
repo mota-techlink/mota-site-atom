@@ -13,132 +13,44 @@ type CardData = {
   linkLabel?: string;
 };
 
-type VideoData = {
-  id: string;
-  title: string;
-  url: string;
-  note: string;
-};
-
 type SectionData = {
   badge: string;
   title: string;
   intro: string;
-  cards?: CardData[];
-  video?: VideoData;
+  cards: CardData[];
+  labels?: string[];
+  video?: { id: string; title: string; url: string; note: string };
   footnote?: string;
 };
 
-type Layout =
-  | "hero"
-  | "split"
-  | "offset"
-  | "flow"
-  | "signal"
-  | "source"
-  | "model"
-  | "steps"
-  | "timeline"
-  | "budget"
-  | "compare"
-  | "risk"
-  | "cta";
-
-const LAYOUTS: Layout[] = [
-  "hero",
-  "split",
-  "offset",
-  "flow",
-  "signal",
-  "source",
-  "model",
-  "steps",
-  "offset",
-  "timeline",
-  "budget",
-  "compare",
-  "split",
-  "risk",
-  "timeline",
-  "cta",
-];
-
-function Shell({
-  children,
-  id,
-  layout,
-  index,
-}: {
-  children: React.ReactNode;
-  id: string;
-  layout: Layout;
-  index: number;
-}) {
+function Item({ card, className = "" }: { card: CardData; className?: string }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      data-scrollable
-      className={`msc-section msc-${layout} h-full w-full overflow-y-auto overscroll-contain scrollbar-none`}
-    >
-      <div className="msc-scene" aria-hidden="true">
-        <span className="msc-orb msc-orb-a" />
-        <span className="msc-orb msc-orb-b" />
-        <span className="msc-curve" />
-        <span className="msc-slash" />
-        <span className="msc-section-number">{String(index + 1).padStart(2, "0")}</span>
-      </div>
-      <div className="msc-stage">{children}</div>
-    </section>
-  );
-}
-
-function Heading({
-  data,
-  id,
-  hero = false,
-}: {
-  data: SectionData;
-  id: string;
-  hero?: boolean;
-}) {
-  return (
-    <header className="msc-heading">
-      <span className="msc-badge">{data.badge}</span>
-      {hero ? <h1 id={`${id}-title`}>{data.title}</h1> : <h2 id={`${id}-title`}>{data.title}</h2>}
-      <p>{data.intro}</p>
-    </header>
-  );
-}
-
-function Item({ card, index, className = "" }: { card: CardData; index: number; className?: string }) {
-  return (
-    <article className={`msc-item msc-item-${index} ${className}`}>
-      <div className="msc-item-mark" aria-hidden="true">
-        {card.icon || String(index + 1).padStart(2, "0")}
-      </div>
-      <div className="msc-item-copy">
-        {card.value && <div className="msc-value">{card.value}</div>}
-        <h3>{card.title}</h3>
-        <p>{card.body}</p>
-        {card.link && (
-          <a href={card.link} target="_blank" rel="noopener noreferrer" className="msc-link">
-            {card.linkLabel || card.link}
-            <span aria-hidden="true">↗</span>
-          </a>
-        )}
-      </div>
+    <article className={`ed-item ${className}`}>
+      {card.value && <div className="ed-value">{card.value}</div>}
+      <h3>{card.title}</h3>
+      <p>{card.body}</p>
+      {card.link && (
+        <a href={card.link} target="_blank" rel="noopener noreferrer" className="msc-link">
+          {card.linkLabel || card.link} <span aria-hidden="true">↗</span>
+        </a>
+      )}
     </article>
   );
 }
 
-function VideoBlock({ video }: { video: VideoData }) {
-  const { deckLocale } = useDeckLocale();
-  const isZh = deckLocale === "zh";
+function Items({ cards }: { cards: CardData[] }) {
+  return <>{cards.map((card) => <Item key={card.title} card={card} />)}</>;
+}
 
+function Label({ children }: { children?: React.ReactNode }) {
+  return <span className="ed-label">{children}</span>;
+}
+
+function VideoBlock({ video }: { video: NonNullable<SectionData["video"]> }) {
+  const { deckLocale } = useDeckLocale();
   return (
-    <div className="msc-video-layout">
-      <div className="msc-video-frame">
+    <div className="ed-video">
+      <div className="ed-video-frame">
         <iframe
           className="h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1&playsinline=1`}
@@ -148,209 +60,151 @@ function VideoBlock({ video }: { video: VideoData }) {
           allowFullScreen
         />
       </div>
-      <div className="msc-video-copy">
-        <span className="msc-kicker">{isZh ? "观看 / 研究" : "WATCH / STUDY"}</span>
+      <div>
+        <Label>{deckLocale === "zh" ? "观看 / 研究" : "WATCH / STUDY"}</Label>
         <h3>{video.title}</h3>
         <p>{video.note}</p>
         <a href={video.url} target="_blank" rel="noopener noreferrer" className="msc-link">
-          {isZh ? "在 YouTube 打开" : "Open on YouTube"}
-          <span aria-hidden="true">↗</span>
+          {deckLocale === "zh" ? "在 YouTube 打开" : "Open on YouTube"} <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
   );
 }
 
-function HeroLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-hero-composition">
-      <Heading data={data} id={id} hero />
-      <div className="msc-hero-orbit" aria-hidden="true">
-        <span className="msc-hero-core">M</span>
-        <span className="msc-hero-ring msc-hero-ring-a" />
-        <span className="msc-hero-ring msc-hero-ring-b" />
-      </div>
-      <div className="msc-hero-notes">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
-}
-
-function SplitLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-split-composition">
-      <Heading data={data} id={id} />
-      <div className="msc-split-list">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
-}
-
-function OffsetLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <>
-      <Heading data={data} id={id} />
-      <div className="msc-offset-field">
-        <span className="msc-offset-path" aria-hidden="true" />
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </>
-  );
-}
-
-function FlowLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <>
-      <Heading data={data} id={id} />
-      <div className="msc-flow-track">
-        {data.cards?.map((card, index) => (
-          <Item key={`${card.title}-${index}`} card={card} index={index} className="msc-flow-node" />
-        ))}
-      </div>
-    </>
-  );
-}
-
-function SignalLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-signal-composition">
-      <Heading data={data} id={id} />
-      <div className="msc-signal-field">
-        <div className="msc-signal-radar" aria-hidden="true">
-          <span />
-          <span />
-          <span />
+function Story({ index, data }: { index: number; data: SectionData }) {
+  const c = data.cards;
+  const l = data.labels || [];
+  switch (index) {
+    case 0:
+      return <div className="ed-cover-line"><span>{c[0].value}</span><p>{c[0].title}</p><p>{c[1].title}</p><p>{c[2].body}</p></div>;
+    case 1:
+      return (
+        <div className="ed-problem">
+          <div className="ed-problem-lead"><Label>{l[0]}</Label><Item card={c[0]} /><Item card={c[1]} /></div>
+          <div className="ed-aside"><Label>{l[1]}</Label><Items cards={c.slice(2)} /></div>
         </div>
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
-}
-
-function SourceLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <>
-      <Heading data={data} id={id} />
-      {data.video && <VideoBlock video={data.video} />}
-      <div className="msc-source-list">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </>
-  );
-}
-
-function ModelLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-model-composition">
-      <Heading data={data} id={id} />
-      <div className="msc-model-stack">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
-}
-
-function StepsLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-steps-composition">
-      <Heading data={data} id={id} />
-      <ol className="msc-step-list">
-        {data.cards?.map((card, index) => (
-          <li key={`${card.title}-${index}`}>
-            <Item card={card} index={index} />
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function TimelineLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <>
-      <Heading data={data} id={id} />
-      <ol className="msc-timeline-list">
-        {data.cards?.map((card, index) => (
-          <li key={`${card.title}-${index}`}>
-            <Item card={card} index={index} />
-          </li>
-        ))}
-      </ol>
-    </>
-  );
-}
-
-function BudgetLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-budget-composition">
-      <Heading data={data} id={id} />
-      <div className="msc-budget-ledger">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
-}
-
-function CompareLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <>
-      <Heading data={data} id={id} />
-      <div className="msc-compare-field">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </>
-  );
-}
-
-function RiskLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-risk-composition">
-      <Heading data={data} id={id} />
-      <div className="msc-risk-list">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
-}
-
-function CtaLayout({ data, id }: { data: SectionData; id: string }) {
-  return (
-    <div className="msc-cta-composition">
-      <Heading data={data} id={id} />
-      <div className="msc-cta-route">
-        {data.cards?.map((card, index) => <Item key={`${card.title}-${index}`} card={card} index={index} />)}
-      </div>
-    </div>
-  );
+      );
+    case 2:
+      return (
+        <div className="ed-loop">
+          <div className="ed-loop-inputs"><Label>{l[0]}</Label><Items cards={c.slice(0, 2)} /></div>
+          <div className="ed-loop-arrow" aria-hidden="true">→</div>
+          <div className="ed-loop-center"><Label>{l[1]}</Label><Item card={c[2]} /></div>
+          <div className="ed-loop-arrow" aria-hidden="true">→</div>
+          <div className="ed-loop-output"><Label>{l[2]}</Label><Item card={c[3]} /></div>
+        </div>
+      );
+    case 3:
+      return (
+        <div className="ed-system">
+          <div className="ed-system-nodes">{c.slice(0, 3).map((card, i) => <div key={card.title}><span className="ed-index">0{i + 1}</span><Item card={card} /></div>)}</div>
+          <div className="ed-system-connection"><span aria-hidden="true">↔</span><Item card={c[3]} /></div>
+        </div>
+      );
+    case 4:
+      return (
+        <div className="ed-interaction">
+          <div className="ed-interaction-main"><span className="ed-direction" aria-hidden="true">← · →</span><Item card={c[0]} /><Item card={c[2]} /></div>
+          <div className="ed-aside"><Label>{l[0]}</Label><Item card={c[1]} /><Item card={c[3]} /></div>
+        </div>
+      );
+    case 5:
+      return (
+        <div className="ed-source">
+          {data.video && <VideoBlock video={data.video} />}
+          <div className="ed-source-bottom"><div><Label>{l[0]}</Label><Item card={c[2]} /></div><div><Label>{l[1]}</Label><Items cards={c.slice(0, 2)} /></div></div>
+        </div>
+      );
+    case 6:
+      return (
+        <div className="ed-model">
+          <div className="ed-model-number"><strong>4–8</strong><span>{l[0]}</span><p>{c[1].body}</p></div>
+          <div className="ed-model-chain"><Label>{l[1]}</Label><Items cards={[c[0], c[2], c[3]]} /></div>
+        </div>
+      );
+    case 7:
+      return (
+        <div className="ed-safety">
+          <div className="ed-safety-path">{c.slice(0, 3).map((card, i) => <div key={card.title}><span className="ed-index">0{i + 1}</span><Item card={card} /></div>)}</div>
+          <div className="ed-safety-boundary"><Label>{l[0]}</Label><Item card={c[3]} /></div>
+        </div>
+      );
+    case 8:
+      return (
+        <div className="ed-data">
+          <div className="ed-data-evidence"><Label>{l[0]}</Label><Items cards={c.slice(0, 3)} /></div>
+          <div className="ed-data-loop"><span aria-hidden="true">↻</span><Label>{l[1]}</Label><Item card={c[3]} /></div>
+        </div>
+      );
+    case 9:
+      return (
+        <div className="ed-training">
+          <ol>{c.slice(0, 4).map((card) => <li key={card.title}><Item card={card} /></li>)}</ol>
+          <div className="ed-training-measure"><Label>{l[0]}</Label><Item card={c[4]} /></div>
+        </div>
+      );
+    case 10:
+      return (
+        <div className="ed-investment">
+          <div><Label>{l[0]}</Label><div className="ed-investment-stages"><Items cards={c.slice(0, 3)} /></div></div>
+          <div className="ed-investment-allocation"><Label>{l[1]}</Label><Items cards={c.slice(3)} /></div>
+        </div>
+      );
+    case 11:
+      return (
+        <div className="ed-comparison">
+          <div className="ed-comparison-alternatives"><Label>{l[0]}</Label><Items cards={c.slice(0, 2)} /></div>
+          <div className="ed-comparison-mota"><Label>{l[1]}</Label><Item card={c[2]} /></div>
+        </div>
+      );
+    case 12:
+      return (
+        <div className="ed-market">
+          <div><Label>{l[0]}</Label><Items cards={c.slice(0, 2)} /></div>
+          <div className="ed-market-arrow" aria-hidden="true">→</div>
+          <div><Label>{l[1]}</Label><Items cards={c.slice(2)} /></div>
+        </div>
+      );
+    case 13:
+      return (
+        <div className="ed-risks">
+          <div className="ed-risk-boundary"><Label>{l[0]}</Label><Item card={c[3]} /></div>
+          <div className="ed-risk-list"><Label>{l[1]}</Label><Items cards={c.slice(0, 3)} /></div>
+        </div>
+      );
+    case 14:
+      return (
+        <div className="ed-roadmap">
+          <div className="ed-roadmap-milestone"><strong>4–6</strong><span>{l[0]}</span><p>{c[2].body}</p></div>
+          <div className="ed-roadmap-path"><Label>{l[1]}</Label><Items cards={c} /></div>
+        </div>
+      );
+    default:
+      return (
+        <div className="ed-close">
+          <ol>{c.slice(0, 3).map((card, i) => <li key={card.title}><span className="ed-index">0{i + 1}</span><Item card={card} /></li>)}</ol>
+          <div className="ed-close-note"><Label>{l[0]}</Label><Item card={c[3]} /></div>
+        </div>
+      );
+  }
 }
 
 function Section({ index, id }: { index: number; id: string }) {
   const data = (useContent().sections as SectionData[])[index];
-  const layout = LAYOUTS[index] || "offset";
-
-  const content = {
-    hero: <HeroLayout data={data} id={id} />,
-    split: <SplitLayout data={data} id={id} />,
-    offset: <OffsetLayout data={data} id={id} />,
-    flow: <FlowLayout data={data} id={id} />,
-    signal: <SignalLayout data={data} id={id} />,
-    source: <SourceLayout data={data} id={id} />,
-    model: <ModelLayout data={data} id={id} />,
-    steps: <StepsLayout data={data} id={id} />,
-    timeline: <TimelineLayout data={data} id={id} />,
-    budget: <BudgetLayout data={data} id={id} />,
-    compare: <CompareLayout data={data} id={id} />,
-    risk: <RiskLayout data={data} id={id} />,
-    cta: <CtaLayout data={data} id={id} />,
-  }[layout];
-
   return (
-    <Shell id={id} layout={layout} index={index}>
-      {content}
-      {data.footnote && <p className="msc-footnote">{data.footnote}</p>}
-    </Shell>
+    <section id={id} aria-labelledby={`${id}-title`} data-scrollable className={`msc-section ed-section ed-section-${index} h-full w-full overflow-y-auto overscroll-contain scrollbar-none`}>
+      <div className="ed-folio" aria-hidden="true">{String(index + 1).padStart(2, "0")} / 16</div>
+      <div className="msc-stage">
+        <header className="msc-heading ed-heading">
+          <span className="msc-badge">{data.badge}</span>
+          {index === 0 ? <h1 id={`${id}-title`}>{data.title}</h1> : <h2 id={`${id}-title`}>{data.title}</h2>}
+          <p>{data.intro}</p>
+        </header>
+        <Story index={index} data={data} />
+        {data.footnote && <p className="msc-footnote">{data.footnote}</p>}
+      </div>
+    </section>
   );
 }
 
