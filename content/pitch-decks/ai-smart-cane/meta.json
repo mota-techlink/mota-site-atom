@@ -6,7 +6,7 @@
   "date": "2026-12-18",
   "status": "published",
   "access": "public",
-  "previewSlides": 16,
+  "previewSlides": 10,
   "defaultTransition": "slide",
   "tags": ["ai", "smart-cane", "assistive-tech", "computer-vision", "openpilot", "edge-ai"]
 }
