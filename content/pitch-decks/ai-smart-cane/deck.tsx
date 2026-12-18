@@ -85,18 +85,8 @@ const STYLES = `
   padding:clamp(4.6rem,8.5vh,6.4rem) clamp(1.2rem,4.5vw,4.5rem) clamp(2rem,4.5vh,3.4rem);
   display:flex;
   flex-direction:column;
-  justify-content:flex-start;
+  justify-content:center;
 }
-/* From the data story onward, center compact compositions without pushing
-   dense slides above the viewport when their content needs to scroll. */
-.ed-section-8 .msc-stage,
-.ed-section-9 .msc-stage,
-.ed-section-10 .msc-stage,
-.ed-section-11 .msc-stage,
-.ed-section-12 .msc-stage,
-.ed-section-13 .msc-stage,
-.ed-section-14 .msc-stage,
-.ed-section-15 .msc-stage{justify-content:safe center}
 .msc-heading{position:relative;max-width:62rem;margin-bottom:clamp(1rem,2.4vh,1.9rem)}
 .msc-badge,.msc-kicker{display:inline-flex;color:var(--cyan-soft);font-size:.66rem;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
 .msc-badge{align-items:center;gap:.6rem;margin-bottom:clamp(.45rem,1.3vh,.9rem)}
