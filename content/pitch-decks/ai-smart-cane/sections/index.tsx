@@ -780,19 +780,34 @@ function CommercialStory({ data }: { data: SectionData }) {
   const l = data.labels || {};
   return (
     <>
-      <div className="com-path">
-        <Label>{l.path}</Label>
-        <div className="com-phases">
-          {data.path.map((p: { phase: string; title: string; body: string }, i: number) => (
-            <React.Fragment key={p.title}>
-              <article className="com-phase ed-card">
-                <span>{p.phase}</span>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </article>
-              {i < data.path.length - 1 && <FlowArrow className="com-arrow" />}
-            </React.Fragment>
-          ))}
+      <div className="com-layout">
+        <div className="com-path">
+          <Label>{l.path}</Label>
+          <div className="com-phases">
+            {data.path.map((p: { phase: string; title: string; body: string }, i: number) => (
+              <React.Fragment key={p.title}>
+                <article className="com-phase ed-card">
+                  <span>{p.phase}</span>
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </article>
+                {i < data.path.length - 1 && <FlowArrow className="com-arrow" />}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+        <div className="com-visual" aria-label={String(l.path || "go-to-market system")}>
+          <svg viewBox="0 0 220 150" role="img" aria-hidden="true">
+            <path d="M26 112C60 30 157 19 194 74" className="com-orbit" />
+            <path d="M26 112C77 138 139 130 194 74" className="com-orbit com-orbit-dim" />
+            <circle cx="26" cy="112" r="9" className="com-node com-node-dim" />
+            <circle cx="108" cy="45" r="13" className="com-node" />
+            <circle cx="194" cy="74" r="9" className="com-node com-node-dim" />
+            <path d="M102 45h12M108 39v12" className="com-cross" />
+            <text x="108" y="27" textAnchor="middle">MVP LOOP</text>
+            <text x="26" y="137" textAnchor="middle">USER</text>
+            <text x="194" y="96" textAnchor="middle">SCALE</text>
+          </svg>
         </div>
       </div>
       <div className="com-partners">
@@ -918,8 +933,10 @@ function CtaStory({ data }: { data: SectionData }) {
       <div className="cta-side">
         <article className="cta-closing ed-card">
           <Label>{l.closing}</Label>
+          <div className="cta-signal" aria-hidden="true"><span /><span /><span /></div>
           <h3>{data.closing.title}</h3>
           <p>{data.closing.body}</p>
+          <a className="cta-action" href="#s-cta">{data.closing.label || "Start the MVP conversation"}<span aria-hidden="true">→</span></a>
         </article>
         <article className="cta-ref ed-card">
           <Label>{l.reference}</Label>

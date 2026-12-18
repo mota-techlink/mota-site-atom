@@ -1178,9 +1178,9 @@
         "linkLabel": "Open the GitHub repository"
       },
       "closing": {
-        "label": "ASK",
+        "label": "START MVP REVIEW",
         "title": "Approve the MVP loop",
-        "body": "One camera viewpoint, one smart cane, one edge processor — measured with real users before any complexity is added."
+        "body": "Conclusion: the narrowest credible path is a measurable human-in-the-loop MVP. Approve the first review, recruit pilot users, and let evidence decide what comes next."
       },
       "labels": {
         "steps": "THREE CONCRETE STEPS",
