@@ -603,6 +603,19 @@ const STYLES = `
   .ed-section-8 .msc-heading{margin-bottom:.55rem}
   .ed-section-8 .hud-lower{margin-top:.3rem}
 }
+/* 1080p desktop has less vertical headroom than the 4K canvas. Reduce the
+   later-slide composition slightly so the centering rule has real free space
+   instead of falling back to flex-start on an overflowing stage. */
+@media(min-width:901px) and (max-width:2559px) and (min-height:761px) and (max-height:1200px){
+  .ed-section-8 .msc-stage,
+  .ed-section-9 .msc-stage,
+  .ed-section-10 .msc-stage,
+  .ed-section-11 .msc-stage,
+  .ed-section-12 .msc-stage,
+  .ed-section-13 .msc-stage,
+  .ed-section-14 .msc-stage,
+  .ed-section-15 .msc-stage{justify-content:center;zoom:.92}
+}
 /* Large presentation canvases need a larger type scale and a centered stage. */
 @media(min-width:2560px){
   .msc-stage{width:min(92%,110rem);min-height:84.75%;padding-top:4rem;padding-bottom:3rem;justify-content:safe center;zoom:1.18}
