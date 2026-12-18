@@ -47,6 +47,11 @@ const MotaTechLinkDeck = dynamic(
   { loading: () => <LoadingSpinner /> }
 );
 
+const AiSmartCaneDeck = dynamic(
+  () => import("@content/pitch-decks/ai-smart-cane/deck").then(mod => mod.AiSmartCaneDeck),
+  { loading: () => <LoadingSpinner /> }
+);
+
 function LoadingSpinner() {
   return (
     <div className="w-full h-full flex items-center justify-center bg-black">
@@ -136,6 +141,15 @@ export function PitchDeckViewer({ slug, meta, isAuthenticated, userRole }: Pitch
     case "mota-tech-link":
       return (
         <MotaTechLinkDeck
+          access={access}
+          previewSlides={preview}
+          isAuthenticated={isAuthenticated}
+          userRole={userRole}
+        />
+      );
+    case "ai-smart-cane":
+      return (
+        <AiSmartCaneDeck
           access={access}
           previewSlides={preview}
           isAuthenticated={isAuthenticated}

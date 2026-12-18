@@ -1,10 +1,18 @@
 import { createClient } from "@/lib/supabase/server";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PitchDeckViewer } from "./pitch-deck-viewer";
 import { PITCH_DECK_REGISTRY } from "@/config/pitch-decks";
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug !== "ai-smart-cane") return {};
+  const meta = PITCH_DECK_REGISTRY[slug];
+  return { title: meta.title, description: meta.description };
 }
 
 export default async function PitchDeckPage({ params }: PageProps) {
