@@ -1,8 +1,18 @@
 "use client";
 
 import React from "react";
+import {
+  Accessibility, AudioLines, Brain, ChartNoAxesCombined, CircleAlert, Compass,
+  Database, Eye, GitFork, Handshake, Layers, Lightbulb, Map, ShieldCheck,
+  Sparkles, Target,
+} from "lucide-react";
 import { useDeckLocale } from "@/components/pitch-deck";
 import { useContent } from "../hooks";
+
+const HEADING_ICONS = [
+  Accessibility, Eye, Compass, Layers, AudioLines, GitFork, Brain, ShieldCheck,
+  Database, Target, ChartNoAxesCombined, Sparkles, Handshake, CircleAlert, Map, Lightbulb,
+] as const;
 
 type CardData = {
   icon?: string;
@@ -27,7 +37,7 @@ function Item({ card, className = "" }: { card: CardData; className?: string }) 
   return (
     <article className={`ed-item ${className}`}>
       {card.value && <div className="ed-value">{card.value}</div>}
-      <h3>{card.title}</h3>
+      <h3>{card.icon && <span className="ed-item-icon" aria-hidden="true">{card.icon}</span>}{card.title}</h3>
       <p>{card.body}</p>
       {card.link && (
         <a href={card.link} target="_blank" rel="noopener noreferrer" className="msc-link">
@@ -50,22 +60,17 @@ function VideoBlock({ video }: { video: NonNullable<SectionData["video"]> }) {
   const { deckLocale } = useDeckLocale();
   return (
     <div className="ed-video">
-      <div className="ed-video-frame">
-        <iframe
-          className="h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1&playsinline=1`}
-          title={video.title}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
+      <div className="ed-driving-art" aria-hidden="true">
+        <span className="ed-driving-radar">◉</span>
+        <span className="ed-driving-car">🚘</span>
+        <span className="ed-driving-route">┄┄➜</span>
       </div>
       <div>
         <Label>{deckLocale === "zh" ? "观看 / 研究" : "WATCH / STUDY"}</Label>
         <h3>{video.title}</h3>
         <p>{video.note}</p>
         <a href={video.url} target="_blank" rel="noopener noreferrer" className="msc-link">
-          {deckLocale === "zh" ? "在 YouTube 打开" : "Open on YouTube"} <span aria-hidden="true">↗</span>
+          {deckLocale === "zh" ? "点击观看视频" : "Watch the video"} <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -192,13 +197,14 @@ function Story({ index, data }: { index: number; data: SectionData }) {
 
 function Section({ index, id }: { index: number; id: string }) {
   const data = (useContent().sections as SectionData[])[index];
+  const HeadingIcon = HEADING_ICONS[index];
   return (
     <section id={id} aria-labelledby={`${id}-title`} data-scrollable className={`msc-section ed-section ed-section-${index} h-full w-full overflow-y-auto overscroll-contain scrollbar-none`}>
       <div className="ed-folio" aria-hidden="true">{String(index + 1).padStart(2, "0")} / 16</div>
       <div className="msc-stage">
         <header className="msc-heading ed-heading">
           <span className="msc-badge">{data.badge}</span>
-          {index === 0 ? <h1 id={`${id}-title`}>{data.title}</h1> : <h2 id={`${id}-title`}>{data.title}</h2>}
+          {index === 0 ? <h1 id={`${id}-title`}><HeadingIcon aria-hidden="true" />{data.title}</h1> : <h2 id={`${id}-title`}><HeadingIcon aria-hidden="true" />{data.title}</h2>}
           <p>{data.intro}</p>
         </header>
         <Story index={index} data={data} />

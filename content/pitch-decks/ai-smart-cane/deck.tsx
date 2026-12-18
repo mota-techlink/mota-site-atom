@@ -188,6 +188,38 @@ const STYLES = `
 .ed-roadmap-path h3{margin:0}
 .ed-close li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--faint)}
 .ed-close li .ed-index{margin:.25rem 0 0}
+.ed-heading h1 svg,.ed-heading h2 svg{display:inline-block;width:.78em;height:.78em;margin-right:.24em;vertical-align:-.02em;color:var(--cyan);stroke-width:1.5}
+.ed-item-icon{display:inline-block;margin-right:.5em;color:var(--cyan);font-size:.8em;vertical-align:.04em}
+.ed-driving-art{position:relative;display:flex;align-items:center;justify-content:center;gap:1.2rem;min-height:clamp(7rem,15vh,11rem);overflow:hidden;border:1px solid rgba(103,232,249,.2);border-radius:1rem;background:radial-gradient(circle at 30% 50%,rgba(103,232,249,.14),transparent 45%),linear-gradient(120deg,#10292e,#0b171b)}
+.ed-driving-radar{color:var(--cyan);font-size:clamp(3rem,6vh,5rem);line-height:1;text-shadow:0 0 2rem rgba(103,232,249,.4)}
+.ed-driving-car{font-size:clamp(2.5rem,5vh,4rem)}
+.ed-driving-route{color:var(--cyan);font-size:clamp(1.5rem,3vh,2.5rem);letter-spacing:.1em}
+.pitch-deck-page a,.pitch-deck-page button{transition:transform .2s ease,box-shadow .2s ease,color .2s ease,background-color .2s ease}
+@media(hover:hover){
+  .pitch-deck-page a:hover,.pitch-deck-page button:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 8px rgba(103,232,249,.25))}
+}
+@media(min-width:769px){
+  .ed-section .msc-stage{width:min(100%,90rem);padding:clamp(4rem,8vh,6rem) clamp(2.5rem,6vw,6rem) clamp(3rem,6vh,4.5rem)}
+  .ed-heading{max-width:100%;margin-bottom:clamp(1rem,2.5vh,2.5rem)}
+  .ed-heading h1,.ed-heading h2{max-width:100%;font-size:clamp(2.25rem,min(4vw,5.6vh),4.5rem);line-height:1.05;margin-bottom:clamp(.65rem,1.5vh,1.1rem)}
+  .ed-section-0 .ed-heading h1{max-width:100%;font-size:clamp(2.8rem,min(5vw,7vh),5.5rem)}
+  .ed-heading>p{font-size:clamp(.9rem,1.8vh,1.15rem);line-height:1.45}
+  .msc-badge{margin-bottom:clamp(.6rem,1.5vh,1rem)}
+  .ed-item h3,.ed-video h3{margin-bottom:.35rem;font-size:clamp(.95rem,2vh,1.2rem)}
+  .ed-item p,.ed-video p{font-size:clamp(.8rem,1.65vh,.95rem);line-height:1.45}
+  .ed-label{margin-bottom:clamp(.6rem,1.4vh,1rem)}
+  .ed-index{margin-bottom:.5rem}
+  .ed-aside .ed-item+.ed-item,.ed-risk-list .ed-item+.ed-item,.ed-loop-inputs .ed-item+.ed-item,.ed-market .ed-item+.ed-item{margin-top:clamp(.8rem,2vh,1.5rem)}
+  .ed-system-connection,.ed-safety-boundary{margin-top:clamp(1rem,2.5vh,2rem);padding-top:1rem}
+  .ed-model-number strong,.ed-roadmap-milestone strong{font-size:clamp(5rem,13vh,9rem)}
+  .ed-model-number>span,.ed-roadmap-milestone>span{margin:.7rem 0}
+  .ed-model-number p,.ed-roadmap-milestone p{font-size:clamp(.8rem,1.65vh,.95rem);line-height:1.45}
+  .ed-model-chain .ed-item,.ed-data-evidence .ed-item,.ed-training li,.ed-investment-stages .ed-item,.ed-comparison-alternatives .ed-item,.ed-roadmap-path .ed-item,.ed-close li{padding-top:clamp(.45rem,1vh,.8rem);padding-bottom:clamp(.45rem,1vh,.8rem)}
+  .ed-source-bottom{margin-top:clamp(1rem,2vh,2rem)}
+  .ed-video{align-items:center}
+  .ed-investment-allocation{gap:.8rem}
+  .msc-footnote{margin-top:clamp(.8rem,2vh,1.5rem);font-size:.72rem;line-height:1.4}
+}
 @media(max-width:768px){
   .ed-section .msc-stage{justify-content:flex-start;padding:6.5rem 1.5rem 6rem}
   .ed-folio{bottom:2rem}
