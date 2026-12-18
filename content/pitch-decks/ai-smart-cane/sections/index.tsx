@@ -1,11 +1,63 @@
 "use client";
 import React from "react";
 import { useContent } from "../hooks";
+
 type CardData = { icon?: string; title: string; body: string; value?: string; link?: string; linkLabel?: string };
-type SectionData = { badge: string; title: string; intro: string; cards?: CardData[]; video?: { id: string; title: string; url: string }; footnote?: string };
-function Shell({ children, id }: { children: React.ReactNode; id: string }) { return <section id={id} data-scrollable className="h-full w-full overflow-y-auto overscroll-contain scrollbar-none"><div className="min-h-full w-full flex items-center justify-center px-6 sm:px-10 lg:px-16 pt-20 pb-20"><div className="w-full max-w-6xl mx-auto">{children}</div></div></section>; }
-function Card({ c }: { c: CardData }) { return <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:p-6 hover:border-cyan-300/35 transition-colors"><div className="flex gap-3 items-start">{c.icon && <span className="text-2xl shrink-0">{c.icon}</span>}<div className="min-w-0"><div className="text-cyan-200 text-xl font-bold mb-1">{c.value}</div><h3 className="font-semibold text-white mb-2">{c.title}</h3><p className="text-sm sm:text-[.95rem] text-white/60 leading-relaxed">{c.body}</p>{c.link && <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-flex mt-4 text-xs text-cyan-300 hover:text-cyan-100 underline underline-offset-4">{c.linkLabel || c.link} ↗</a>}</div></div></div>; }
-function Section({ index, id }: { index: number; id: string }) { const d = (useContent().sections as SectionData[])[index]; const hero = index === 0; return <Shell id={id}><div className="mb-6"><span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[.18em] bg-cyan-400/10 border border-cyan-300/25 text-cyan-200 mb-5">{d.badge}</span>{hero ? <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] text-white max-w-5xl mb-6">{d.title}</h1> : <h2 className="text-3xl sm:text-5xl font-bold leading-[1.1] text-white max-w-5xl mb-5">{d.title}</h2>}<p className="text-base sm:text-xl text-white/65 max-w-4xl leading-relaxed">{d.intro}</p></div>{d.video && <div className="grid lg:grid-cols-[1.25fr_.75fr] gap-5 mb-6"><div className="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black"><iframe className="w-full h-full" src={`https://www.youtube-nocookie.com/embed/${d.video.id}`} title={d.video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div><Card c={{ icon: "▶️", title: d.video.title, body: "通过一个开源自动驾驶项目的公开演讲，理解视觉模型、端侧推理、消息总线和安全边界等可迁移的工程思想。", link: d.video.url, linkLabel: "在 YouTube 打开视频" }} /></div>}{d.cards && <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{d.cards.map((c, i) => <Card key={`${c.title}-${i}`} c={c}/>)}</div>}{d.footnote && <p className="mt-8 text-xs text-white/40 border-l-2 border-white/15 pl-4 leading-relaxed">{d.footnote}</p>}</Shell>; }
+type VideoData = { id: string; title: string; url: string; note: string };
+type SectionData = { badge: string; title: string; intro: string; cards?: CardData[]; video?: VideoData; footnote?: string };
+
+const LAYOUTS = ["hero", "split", "offset", "flow", "signal", "source", "model", "steps", "offset", "timeline", "budget", "compare", "split", "risk", "timeline", "cta"];
+
+function Shell({ children, id, layout }: { children: React.ReactNode; id: string; layout: string }) {
+  return <section id={id} data-scrollable className={`msc-section msc-${layout} h-full w-full overflow-y-auto overscroll-contain scrollbar-none`}>
+    <div className="min-h-full w-full flex items-center justify-center px-6 sm:px-10 lg:px-16 pt-20 pb-20">
+      <div className="w-full max-w-6xl mx-auto">{children}</div>
+    </div>
+  </section>;
+}
+
+function Card({ c, index }: { c: CardData; index: number }) {
+  return <article className={`msc-card msc-card-${index} group`}>
+    <div className="msc-card-mark">{c.icon || String(index + 1).padStart(2, "0")}</div>
+    <div className="min-w-0 flex-1">
+      {c.value && <div className="msc-value">{c.value}</div>}
+      <h3 className="msc-card-title">{c.title}</h3>
+      <p className="msc-card-body">{c.body}</p>
+      {c.link && <a href={c.link} target="_blank" rel="noopener noreferrer" className="msc-link">{c.linkLabel || c.link} <span>↗</span></a>}
+    </div>
+  </article>;
+}
+
+function VideoBlock({ video }: { video: VideoData }) {
+  return <div className="msc-video-layout">
+    <div className="msc-video-frame">
+      <iframe className="w-full h-full" src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1&playsinline=1`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+    </div>
+    <div className="msc-video-copy">
+      <span className="msc-kicker">WATCH / STUDY</span>
+      <h3>{video.title}</h3>
+      <p>{video.note}</p>
+      <a href={video.url} target="_blank" rel="noopener noreferrer" className="msc-link">Open on YouTube <span>↗</span></a>
+    </div>
+  </div>;
+}
+
+function Section({ index, id }: { index: number; id: string }) {
+  const d = (useContent().sections as SectionData[])[index];
+  const layout = LAYOUTS[index] || "offset";
+  const hero = index === 0;
+  return <Shell id={id} layout={layout}>
+    <div className="msc-heading">
+      <span className="msc-badge">{d.badge}</span>
+      {hero ? <h1>{d.title}</h1> : <h2>{d.title}</h2>}
+      <p>{d.intro}</p>
+    </div>
+    {d.video && <VideoBlock video={d.video} />}
+    {d.cards && <div className="msc-cards">{d.cards.map((c, i) => <Card key={`${c.title}-${i}`} c={c} index={i} />)}</div>}
+    {d.footnote && <p className="msc-footnote">{d.footnote}</p>}
+  </Shell>;
+}
+
 export const HeroSection = () => <Section index={0} id="s-hero"/>;
 export const ProblemSection = () => <Section index={1} id="s-problem"/>;
 export const VisionSection = () => <Section index={2} id="s-vision"/>;
