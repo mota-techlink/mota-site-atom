@@ -992,31 +992,19 @@ function Story({ index, data }: { index: number; data: SectionData }) {
     case 1:
       return <ProblemStory data={data} />;
     case 2:
-      return <VisionStory data={data} />;
+      return <OpenSourceStory data={data} />;
     case 3:
       return <SystemStory data={data} />;
     case 4:
       return <InteractionStory data={data} />;
     case 5:
-      return <OpenSourceStory data={data} />;
-    case 6:
       return <ModelStory data={data} />;
-    case 7:
-      return <SafetyStory data={data} />;
-    case 8:
-      return <DataStory data={data} />;
-    case 9:
-      return <TrainingStory data={data} />;
-    case 10:
+    case 6:
       return <CostStory data={data} />;
-    case 11:
-      return <DifferentiationStory data={data} />;
-    case 12:
+    case 7:
       return <CommercialStory data={data} />;
-    case 13:
+    case 8:
       return <RisksStory data={data} />;
-    case 14:
-      return <RoadmapStory data={data} />;
     default:
       return <CtaStory data={data} />;
   }
@@ -1027,7 +1015,7 @@ function Section({ index, id }: { index: number; id: string }) {
   const HeadingIcon = HEADING_ICONS[index];
   return (
     <section id={id} aria-labelledby={`${id}-title`} data-scrollable className={`msc-section ed-section ed-section-${index} h-full w-full overflow-y-auto overscroll-contain scrollbar-none`}>
-      <div className="ed-folio" aria-hidden="true">{String(index + 1).padStart(2, "0")} / 16</div>
+      <div className="ed-folio" aria-hidden="true">{String(index + 1).padStart(2, "0")} / 10</div>
       <div className="msc-stage">
         <header className={`msc-heading ed-heading${index === 0 ? " ed-heading-hero" : ""}`}>
           <span className="msc-badge">{data.badge}</span>
@@ -1043,17 +1031,11 @@ function Section({ index, id }: { index: number; id: string }) {
 
 export const HeroSection = () => <Section index={0} id="s-hero" />;
 export const ProblemSection = () => <Section index={1} id="s-problem" />;
-export const VisionSection = () => <Section index={2} id="s-vision" />;
+export const OpenSourceSection = () => <Section index={2} id="s-open-source" />;
 export const SystemSection = () => <Section index={3} id="s-system" />;
 export const InteractionSection = () => <Section index={4} id="s-interaction" />;
-export const OpenSourceSection = () => <Section index={5} id="s-open-source" />;
-export const ModelSection = () => <Section index={6} id="s-model" />;
-export const SafetySection = () => <Section index={7} id="s-safety" />;
-export const DataSection = () => <Section index={8} id="s-data" />;
-export const TrainingSection = () => <Section index={9} id="s-training" />;
-export const CostSection = () => <Section index={10} id="s-cost" />;
-export const DifferentiationSection = () => <Section index={11} id="s-differentiation" />;
-export const CommercialSection = () => <Section index={12} id="s-commercial" />;
-export const RisksSection = () => <Section index={13} id="s-risks" />;
-export const RoadmapSection = () => <Section index={14} id="s-roadmap" />;
-export const CtaSection = () => <Section index={15} id="s-cta" />;
+export const ModelSection = () => <Section index={5} id="s-model" />;
+export const CostSection = () => <Section index={6} id="s-cost" />;
+export const CommercialSection = () => <Section index={7} id="s-commercial" />;
+export const RisksSection = () => <Section index={8} id="s-risks" />;
+export const CtaSection = () => <Section index={9} id="s-cta" />;

@@ -3,28 +3,22 @@
     "title": "AI Smart Cane",
     "sections": [
       "AI Smart Cane",
-      "The problem",
-      "Perception loop",
-      "System form",
-      "Interaction",
-      "Open-source reference",
-      "Model strategy",
-      "Safety architecture",
-      "Data asset",
-      "Training path",
-      "Investment",
-      "Difference",
-      "Commercial path",
-      "Risks and boundaries",
-      "Roadmap",
+      "Mobility problem",
+      "openpilot method reference",
+      "AI+IoT system base",
+      "Product form",
+      "Model and data loop",
+      "R&D and cost",
+      "Operations and service",
+      "Boundaries and validation",
       "Next step"
     ]
   },
   "sections": [
     {
       "badge": "MOTA · AI Smart Cane",
-      "title": "A little more time to take the next step.",
-      "intro": "AI Smart Cane is a proposed multimodal mobility aid: a camera headset, smart cane and edge processor work as one system to read the path ahead before contact.",
+      "title": "Let environment understanding precede the next step.",
+      "intro": "AI Smart Cane is a multimodal assistive mobility concept for people with visual impairments: camera, smart cane and edge processor provide verifiable, cancellable cues.",
       "product": "AI Smart Cane",
       "hero": {
         "kicker": "Product concept",
@@ -96,9 +90,9 @@
       ]
     },
     {
-      "badge": "01 · The problem",
-      "title": "The cane finds what is close. The user must anticipate the rest.",
-      "intro": "Contact is essential, but it arrives late. Moving safely also means reading the ground and the environment ahead.",
+      "badge": "01 · Mobility problem",
+      "title": "The traditional white cane remains foundational; farther context is still to validate.",
+      "intro": "Contact feedback remains essential, while stairs, curbs, obstacles and crowded spaces need earlier environmental context. AI Smart Cane does not replace user judgment.",
       "scenes": [
         {
           "id": "late",
@@ -155,106 +149,63 @@
       ]
     },
     {
-      "badge": "02 · Product vision",
-      "title": "From contact alone to a connected perception loop.",
-      "intro": "Multiple inputs feed a temporal memory, a risk judgment and a feedback stage that flows back into learning.",
-      "loop": {
-        "center": {
-          "label": "CORE LOOP",
-          "title": "Shared perception state",
-          "body": "One world state keeps vision, motion and contact aligned frame by frame."
+      "badge": "02 · openpilot method reference",
+      "title": "Borrow the real-time loop method, not autonomous-driving code.",
+      "intro": "openpilot is an engineering reference for perception → state understanding → planning → safety feedback. AI Smart Cane redefines the method for walking with its own data, models and safety boundaries.",
+      "video": {
+        "id": "3dg1CsdP3d4",
+        "title": "openpilot introduction · COMMA_CON",
+        "url": "https://www.youtube.com/watch?v=3dg1CsdP3d4",
+        "note": "A public introduction to the open-source driving platform that informs MOTA's edge AI and safety architecture study."
+      },
+      "links": [
+        {
+          "title": "openpilot source code",
+          "body": "The open-source autonomous driving platform used as an engineering reference for model and runtime structure.",
+          "link": "https://github.com/commaai/openpilot",
+          "linkLabel": "Open the GitHub repository"
         },
-        "returnLabel": "FEEDBACK TO DATA",
-        "nodes": [
+        {
+          "title": "comma.ai official site",
+          "body": "The official home of the company behind openpilot, with current product and platform context.",
+          "link": "https://comma.ai/",
+          "linkLabel": "Visit comma.ai"
+        }
+      ],
+      "mapping": {
+        "label": "WHAT MOTA RE-DEFINES",
+        "fromLabel": "Driving reference",
+        "toLabel": "Walking task",
+        "rows": [
           {
-            "id": "input",
-            "step": "01",
-            "title": "Multimodal input",
-            "body": "Head camera frames plus head IMU, cane IMU and tip contact.",
-            "data": "RGB + IMU + contact"
+            "from": "Lanes",
+            "to": "Traversable ground"
           },
           {
-            "id": "memory",
-            "step": "02",
-            "title": "Temporal memory",
-            "body": "A short motion-aware buffer keeps objects persistent and damps jitter.",
-            "data": "Frame history + motion"
+            "from": "Vehicle trajectory",
+            "to": "User path and direction"
           },
           {
-            "id": "risk",
-            "step": "03",
-            "title": "Risk judgment",
-            "body": "Traversability, direction, urgency and confidence combine into a risk state.",
-            "data": "Traversability + urgency"
+            "from": "Steering control",
+            "to": "Audio + directional haptics"
           },
           {
-            "id": "feedback",
-            "step": "04",
-            "title": "Feedback output",
-            "body": "Open-ear audio and left/right haptics deliver a short, ranked cue.",
-            "data": "Audio + haptics"
-          },
-          {
-            "id": "learn",
-            "step": "05",
-            "title": "Return to learning",
-            "body": "Outcomes, missed hazards and uncomfortable alerts return to sampling and training.",
-            "data": "Hard negatives + labels"
+            "from": "Forward scene",
+            "to": "Ground contact + head view"
           }
         ]
       },
-      "inputs": [
-        {
-          "label": "Head camera",
-          "detail": "Forward view of the path"
-        },
-        {
-          "label": "Head IMU",
-          "detail": "Head pose and motion"
-        },
-        {
-          "label": "Cane IMU",
-          "detail": "Swing and walking state"
-        },
-        {
-          "label": "Tip contact",
-          "detail": "Ground truth at the tip"
-        }
-      ],
-      "outputs": [
-        {
-          "label": "Open-ear audio",
-          "detail": "Short structured prompts"
-        },
-        {
-          "label": "Directional haptics",
-          "detail": "Left / right vibration"
-        },
-        {
-          "label": "Event log",
-          "detail": "Time-aligned review data"
-        }
-      ],
-      "views": [
-        {
-          "title": "See from the user's view",
-          "body": "A headset or ear-worn camera provides a forward-facing perspective close to the user's line of sight."
-        },
-        {
-          "title": "Feel the ground",
-          "body": "Cane IMU and tip-contact sensing confirm posture, motion and what is physically under the user."
-        }
-      ],
+      "disclaimer": "Engineering study only. No openpilot code or claim of driving capability is transferred to AI Smart Cane.",
       "labels": {
-        "inputs": "MULTI-SOURCE INPUT",
-        "outputs": "BOUNDED OUTPUT",
-        "loop": "CLOSED LOOP"
+        "video": "EXTERNAL REFERENCE VIDEO",
+        "reference": "ENGINEERING REFERENCE",
+        "diagram": "DRIVING REFERENCE DIAGRAM"
       }
     },
     {
-      "badge": "03 · System form",
-      "title": "Three nodes. One shared understanding.",
-      "intro": "Sensing stays close to the user; computing moves to where power, cooling and connectivity are available.",
+      "badge": "03 · AI+IoT system base",
+      "title": "The existing smart cane is the hardware entry point to an assistive mobility system.",
+      "intro": "Cane IMU, tip contact and haptic feedback connect to camera, bone-conduction audio, GPS and an edge processor as a time-aligned AI+IoT base.",
       "nodes": [
         {
           "id": "headset",
@@ -276,7 +227,6 @@
           "specs": [
             "6-axis IMU",
             "Tip contact",
-            "SOS button",
             "Vibration"
           ]
         },
@@ -357,9 +307,9 @@
       }
     },
     {
-      "badge": "04 · Interaction",
-      "title": "The right signal, at the right moment.",
-      "intro": "A mobility aid should preserve awareness of the world, not compete with it.",
+      "badge": "04 · Product form",
+      "title": "A camera headset, shoulder processor and smart cane form a distributed wearable system.",
+      "intro": "The camera and bone-conduction headset stay near the user; the shoulder processor handles edge inference and power; the cane preserves ground truth and left/right haptics. Wired headset link, wireless cane link.",
       "ladder": [
         {
           "level": "L0",
@@ -440,63 +390,9 @@
       }
     },
     {
-      "badge": "05 · Open-source reference",
-      "title": "Learn from openpilot. Design for walking.",
-      "intro": "The open-source driving platform is an engineering reference, not a model of the walking task.",
-      "video": {
-        "id": "3dg1CsdP3d4",
-        "title": "openpilot introduction · COMMA_CON",
-        "url": "https://www.youtube.com/watch?v=3dg1CsdP3d4",
-        "note": "A public introduction to the open-source driving platform that informs MOTA's edge AI and safety architecture study."
-      },
-      "links": [
-        {
-          "title": "openpilot source code",
-          "body": "The open-source autonomous driving platform used as an engineering reference for model and runtime structure.",
-          "link": "https://github.com/commaai/openpilot",
-          "linkLabel": "Open the GitHub repository"
-        },
-        {
-          "title": "comma.ai official site",
-          "body": "The official home of the company behind openpilot, with current product and platform context.",
-          "link": "https://comma.ai/",
-          "linkLabel": "Visit comma.ai"
-        }
-      ],
-      "mapping": {
-        "label": "WHAT MOTA RE-DEFINES",
-        "fromLabel": "Driving reference",
-        "toLabel": "Walking task",
-        "rows": [
-          {
-            "from": "Lanes",
-            "to": "Traversable ground"
-          },
-          {
-            "from": "Vehicle trajectory",
-            "to": "User path and direction"
-          },
-          {
-            "from": "Steering control",
-            "to": "Audio + directional haptics"
-          },
-          {
-            "from": "Forward scene",
-            "to": "Ground contact + head view"
-          }
-        ]
-      },
-      "disclaimer": "Engineering study only. No openpilot code or claim of driving capability is transferred to AI Smart Cane.",
-      "labels": {
-        "video": "EXTERNAL REFERENCE VIDEO",
-        "reference": "ENGINEERING REFERENCE",
-        "diagram": "DRIVING REFERENCE DIAGRAM"
-      }
-    },
-    {
-      "badge": "06 · Model strategy",
-      "title": "A small model with a memory of motion.",
-      "intro": "The proposed edge model combines visual context with the user's movement and cane contact.",
+      "badge": "05 · Model and data loop",
+      "title": "From visual understanding to risk cues, build a replayable and auditable loop first.",
+      "intro": "The edge model fuses vision, IMU, GPS and tip contact. Distillation, quantization and temporal modeling remain to validate; hard examples return to the dataset.",
       "pipeline": [
         {
           "id": "input",
@@ -629,314 +525,24 @@
       }
     },
     {
-      "badge": "07 · Safety architecture",
-      "title": "Perception is not permission to act.",
-      "intro": "An explicit decision layer separates uncertain model outputs from bounded user feedback.",
-      "flow": [
-        {
-          "id": "perception",
-          "step": "01",
-          "title": "Perception",
-          "body": "Estimate objects, free space, distance, direction and confidence.",
-          "gate": "MODEL OUTPUT"
-        },
-        {
-          "id": "decision",
-          "step": "02",
-          "title": "Decision",
-          "body": "Fuse model output, IMU state, contact state and temporal stability into a risk state.",
-          "gate": "FUSION"
-        },
-        {
-          "id": "permission",
-          "step": "03",
-          "title": "Permission gate",
-          "body": "Decide whether a cue may be emitted, held back or escalated under the risk policy.",
-          "gate": "POLICY"
-        },
-        {
-          "id": "feedback",
-          "step": "04",
-          "title": "Feedback",
-          "body": "Select a bounded audio or haptic pattern with rate limits, priority and cancellation.",
-          "gate": "ACTUATION"
-        },
-        {
-          "id": "escalation",
-          "step": "05",
-          "title": "Escalate / recover",
-          "body": "When signals conflict or confidence is low, fall back to caution or request user confirmation.",
-          "gate": "FALLBACK"
-        }
-      ],
-      "checks": [
-        {
-          "label": "Confidence",
-          "title": "How sure is the model?",
-          "body": "Low confidence blocks assertive alerts."
-        },
-        {
-          "label": "Temporal stability",
-          "title": "Does it persist?",
-          "body": "A target must survive consecutive frames before escalation."
-        },
-        {
-          "label": "User state",
-          "title": "What is the user doing?",
-          "body": "Walking speed, cane contact and stability set the context."
-        },
-        {
-          "label": "Risk policy",
-          "title": "What is allowed now?",
-          "body": "Distance, urgency and scenario rules choose the response ceiling."
-        }
-      ],
-      "outcomes": [
-        {
-          "label": "ALLOW",
-          "title": "Emit cue",
-          "body": "Bounded audio or haptic signal",
-          "tone": "allow"
-        },
-        {
-          "label": "HOLD",
-          "title": "Stay quiet",
-          "body": "Keep observing and log the frame",
-          "tone": "hold"
-        },
-        {
-          "label": "ESCALATE",
-          "title": "Conservative fallback",
-          "body": "Caution prompt or user confirmation",
-          "tone": "escalate"
-        }
-      ],
-      "escalation": {
-        "title": "Feedback loop",
-        "body": "Every emitted cue, cancellation and miss is logged and returned to validation."
-      },
-      "labels": {
-        "flow": "PERCEPTION → DECISION → PERMISSION",
-        "checks": "DECISION INPUTS",
-        "outcomes": "PERMISSION OUTCOMES",
-        "escalation": "FEEDBACK + ESCALATION"
-      }
-    },
-    {
-      "badge": "08 · Data asset",
-      "title": "The data must see the world as the user does.",
-      "intro": "Vehicle footage cannot replace synchronized head-worn video, user motion and cane state. These sample HUD views show what the model must learn to read.",
-      "hud": {
-        "sample": "Sample HUD · illustrative",
-        "labels": {
-          "target": "TARGET",
-          "depth": "DEPTH",
-          "priority": "PRIORITY",
-          "action": "ACTION",
-          "confidence": "CONF"
-        },
-        "scenes": [
-          {
-            "id": "stairs",
-            "title": "Steps ahead",
-            "body": "Repeating ground edges at eye level, with depth bands and a slow-down advice.",
-            "priority": "P1",
-            "depth": "2–3 m",
-            "action": "Slow down · prepare stop",
-            "confidence": "Medium"
-          },
-          {
-            "id": "glare",
-            "title": "Night backlight",
-            "body": "Glare hides the surface; the HUD falls back to cautious mode instead of a confident path.",
-            "priority": "P2",
-            "depth": "Low contrast",
-            "action": "Caution · reduce speed",
-            "confidence": "Low"
-          },
-          {
-            "id": "obstacle",
-            "title": "Approaching obstacle",
-            "body": "A pole enters the path; direction and urgency rise as distance closes.",
-            "priority": "P1",
-            "depth": "Approaching",
-            "action": "Veer right",
-            "confidence": "High"
-          },
-          {
-            "id": "junction",
-            "title": "Junction / path",
-            "body": "A kerb and crossing branch ahead; free space is ranked rather than asserted.",
-            "priority": "P2",
-            "depth": "Path split",
-            "action": "Hold path · confirm",
-            "confidence": "Medium"
-          }
-        ]
-      },
-      "cards": [
-        {
-          "icon": "◈",
-          "value": "",
-          "title": "Viewpoint diversity",
-          "body": "Different heights, head poses, left and right wear, walking speeds and users."
-        },
-        {
-          "icon": "▦",
-          "value": "",
-          "title": "Scenario coverage",
-          "body": "Indoors, roads, stairs, kerbs, slopes, trails, gravel, water, crowds, night and backlight."
-        },
-        {
-          "icon": "✎",
-          "value": "",
-          "title": "Actionable labels",
-          "body": "Traversable area, obstacle type, direction, distance, severity, confidence and whether an alert is needed."
-        },
-        {
-          "icon": "↺",
-          "value": "",
-          "title": "Hard-negative loop",
-          "body": "Review false alarms, missed hazards and uncomfortable alerts to improve sampling and labeling."
-        }
-      ],
-      "labels": {
-        "hud": "USER-VIEW HUD · SAMPLE OUTPUTS",
-        "collect": "COLLECT AND LABEL",
-        "loop": "LEARN FROM FAILURE",
-        "sync": "SYNCED SENSOR STREAMS"
-      },
-      "sync": [
-        { "tag": "CAM", "label": "Head-worn video" },
-        { "tag": "IMU", "label": "Cane IMU" },
-        { "tag": "TIP", "label": "Tip contact" }
-      ],
-      "syncOut": "Aligned dataset"
-    },
-    {
-      "badge": "09 · Training path",
-      "title": "Earn complexity through evaluation.",
-      "intro": "Start with an auditable baseline. Add temporal and sensor inputs only as the system can be measured.",
-      "pyramid": [
-        {
-          "id": "data",
-          "level": "BASE",
-          "title": "Data collection",
-          "body": "Small, auditable, synchronized headset + cane captures.",
-          "gate": "Schema locked"
-        },
-        {
-          "id": "replay",
-          "level": "02",
-          "title": "Replay + simulation",
-          "body": "Deterministic replay of hard frames and synthetic edge cases.",
-          "gate": "Replay reproducible"
-        },
-        {
-          "id": "offline",
-          "level": "03",
-          "title": "Offline evaluation",
-          "body": "Single-frame baseline, then temporal and multimodal tests.",
-          "gate": "Metrics pass"
-        },
-        {
-          "id": "field",
-          "level": "TOP",
-          "title": "Field trial + gray release",
-          "body": "Real users, three or more scenarios, limited gray rollout.",
-          "gate": "User review"
-        }
-      ],
-      "route": [
-        {
-          "step": "01",
-          "title": "Collect",
-          "body": "Synchronized head video, motion and contact."
-        },
-        {
-          "step": "02",
-          "title": "Replay",
-          "body": "Re-run the same clips after every change."
-        },
-        {
-          "step": "03",
-          "title": "Simulate",
-          "body": "Stress night, glare and occluded steps."
-        },
-        {
-          "step": "04",
-          "title": "Offline eval",
-          "body": "Compare baseline vs temporal vs fusion."
-        },
-        {
-          "step": "05",
-          "title": "Field trial",
-          "body": "Observe lead time, misses and workload."
-        },
-        {
-          "step": "06",
-          "title": "Gray + feedback",
-          "body": "Limited release; failures return to collection."
-        }
-      ],
-      "metrics": [
-        {
-          "label": "Alert lead time",
-          "value": "TARGET"
-        },
-        {
-          "label": "False alarm rate",
-          "value": "TARGET"
-        },
-        {
-          "label": "Missed hazards",
-          "value": "TARGET"
-        },
-        {
-          "label": "Latency",
-          "value": "TARGET"
-        },
-        {
-          "label": "User workload",
-          "value": "TARGET"
-        }
-      ],
-      "gate": {
-        "title": "Version gate",
-        "body": "A model version ships only when every gate is signed off and the previous version can be rolled back.",
-        "criteria": [
-          "Schema + dataset diff reviewed",
-          "Offline metrics pass baseline",
-          "Field + gray feedback closed"
-        ]
-      },
-      "labels": {
-        "pyramid": "VALIDATION PYRAMID",
-        "route": "CLOSED-LOOP EXPERIMENT ROUTE",
-        "metrics": "METRICS PANEL",
-        "gate": "VERSION GATE",
-        "gateTag": "GATE"
-      }
-    },
-    {
-      "badge": "10 · Investment",
-      "title": "Data and engineering drive the investment.",
-      "intro": "Approximate planning estimates in USD, rounded at 7.2 RMB per USD; the first phase prioritizes software and data quality over GPU capacity.",
+      "badge": "06 · R&D and production cost",
+      "title": "All R&D budgets and production costs are managed as targets / estimates.",
+      "intro": "These amounts are planning inputs to validate, not facts; phases, BOM, prototypes, validation and production costs require target hardware and user pilots to validate.",
       "stages": [
         {
-          "value": "$49k–111k",
+          "value": "to validate · $49k–111k",
           "period": "3–5 months",
           "title": "MVP validation",
           "body": "Hardware, initial data, baseline models and limited scenario demonstrations."
         },
         {
-          "value": "$111k–278k",
+          "value": "to validate · $111k–278k",
           "period": "6–12 months",
           "title": "Usable prototype",
           "body": "More users and terrain, sensor fusion, field testing and engineering samples."
         },
         {
-          "value": "$306k–833k",
+          "value": "to validate · $306k–833k",
           "period": "12–24 months",
           "title": "Pre-productization",
           "body": "Robustness, power, reliability, model lifecycle and pilot deployment."
@@ -944,13 +550,13 @@
       ],
       "allocation": [
         {
-          "value": "45%",
+          "value": "to validate · 45%",
           "percent": 45,
           "title": "Algorithm + embedded",
           "body": "Algorithms and embedded software are the center of gravity."
         },
         {
-          "value": "25%",
+          "value": "to validate · 25%",
           "percent": 25,
           "title": "Data labeling",
           "body": "High-quality multi-task labels and review loops matter more than a larger GPU."
@@ -966,73 +572,9 @@
       }
     },
     {
-      "badge": "11 · Difference",
-      "title": "The opportunity is in the combination.",
-      "intro": "Longer-range vision and physical ground contact are more useful when a decision layer can interpret them together.",
-      "columns": [
-        {
-          "id": "base",
-          "tag": "BASE",
-          "title": "Traditional smart cane",
-          "body": "Primarily contact-based, with limited context and limited anticipation."
-        },
-        {
-          "id": "vision",
-          "tag": "VISION",
-          "title": "Vision-only wearable",
-          "body": "Can see further, but lacks ground truth from contact and may generate unstable alerts."
-        },
-        {
-          "id": "mota",
-          "tag": "MOTA",
-          "title": "AI Smart Cane",
-          "body": "Head perspective + cane ground sensing + edge decision layer + audio and directional haptics."
-        }
-      ],
-      "rows": [
-        {
-          "dimension": "Ahead of contact",
-          "base": "Late, contact-led",
-          "vision": "Yes, visual only",
-          "mota": "Camera + decision layer"
-        },
-        {
-          "dimension": "Ground truth",
-          "base": "Physical, at the tip",
-          "vision": "Missing or inferred",
-          "mota": "Cane IMU + tip contact"
-        },
-        {
-          "dimension": "Alert stability",
-          "base": "Limited range",
-          "vision": "Can jitter without fusion",
-          "mota": "Temporal memory + risk policy"
-        },
-        {
-          "dimension": "Guidance channels",
-          "base": "Tactile only",
-          "vision": "Audio, limited direction",
-          "mota": "Open-ear audio + left/right haptics"
-        }
-      ],
-      "labels": {
-        "dimension": "CAPABILITY",
-        "limitations": "SINGLE-MODE LIMITATIONS",
-        "approach": "THE MOTA APPROACH",
-        "better": "PARTIAL / YES",
-        "combination": "THE COMBINATION"
-      },
-      "combo": {
-        "a": "CONTACT",
-        "b": "VISION",
-        "c": "DECISION",
-        "center": "MOTA"
-      }
-    },
-    {
-      "badge": "12 · Commercial path",
-      "title": "Validate with partners before expanding by scenario.",
-      "intro": "Early partners are collaborators in safety, comfort and usefulness—not just hardware buyers.",
+      "badge": "06.5 · Operations and service",
+      "title": "Validate with users and partners before estimating price and revenue.",
+      "intro": "Service boundaries cover device care, model updates, privacy and support; pricing, subscriptions, institutional procurement and revenue remain to validate.",
       "path": [
         {
           "phase": "PHASE 1",
@@ -1077,12 +619,17 @@
         "partners": "POTENTIAL PARTNER GROUPS",
         "loop": "VALIDATION LOOP"
       },
-      "flywheel": ["PARTNER", "CO-DESIGN", "FIELD TEST", "SCALE"]
+      "flywheel": [
+        "PARTNER",
+        "CO-DESIGN",
+        "FIELD TEST",
+        "SCALE"
+      ]
     },
     {
-      "badge": "13 · Risks and boundaries",
-      "title": "Trust starts with an honest boundary.",
-      "intro": "AI Smart Cane is an assistive system, not a replacement for human judgment, professional support or established mobility tools.",
+      "badge": "07 · Boundaries and validation",
+      "title": "State uncertainty honestly while preserving user and cane agency.",
+      "intro": "AI Smart Cane is an assistive system—not a medical-device claim, vision replacement, SOS rescue service or sole safety guarantee. Low confidence should degrade conservatively and preserve existing mobility tools.",
       "boundary": {
         "label": "PRODUCT BOUNDARY",
         "title": "Clear product boundary",
@@ -1126,52 +673,9 @@
       "footnote": "Safety claims, medical positioning and regulatory classification require dedicated validation against the target market and applicable rules."
     },
     {
-      "badge": "14 · Roadmap",
-      "title": "Prove the loop before scaling the product.",
-      "intro": "The first milestone is a repeatable demonstration with real users—not mass production.",
-      "milestones": [
-        {
-          "value": "0–2 mo",
-          "title": "Instrumented prototype",
-          "body": "Headset camera, cane IMU/contact, synchronized data protocol and initial collection.",
-          "deliverable": "Sync dataset v0"
-        },
-        {
-          "value": "2–4 mo",
-          "title": "First closed loop",
-          "body": "Baseline model, safety decision layer, audio and directional haptic feedback.",
-          "deliverable": "Demo loop"
-        },
-        {
-          "value": "4–6 mo",
-          "title": "Field validation",
-          "body": "Three or more real scenarios, multiple users, latency/power/error report and MVP review.",
-          "deliverable": "Field report"
-        },
-        {
-          "value": "6–12 mo",
-          "title": "Engineering prototype",
-          "body": "Temporal fusion, quantization, robustness and a repeatable device build.",
-          "deliverable": "Build-ready device"
-        }
-      ],
-      "horizon": {
-        "value": "4–6",
-        "label": "months to field validation",
-        "note": "The milestone that decides whether to add complexity."
-      },
-      "labels": {
-        "path": "THE PATH TO EVIDENCE",
-        "gate": "GATE",
-        "deliverable": "DELIVERABLE",
-        "curve": "EVIDENCE CURVE"
-      },
-      "gateMark": "FIELD VALIDATION GATE"
-    },
-    {
-      "badge": "15 · Next step",
-      "title": "Build the loop. Let evidence decide what comes next.",
-      "intro": "A focused MVP brings one camera viewpoint, one smart cane and one edge processor into a disciplined field-test loop.",
+      "badge": "08 · Next step",
+      "title": "Build a human-in-the-loop MVP, then let evidence decide investment.",
+      "intro": "Lock scenarios, hardware interfaces, data structures and success measures; review with people with visual impairments and partners, without promising unvalidated accuracy, latency or battery life.",
       "steps": [
         {
           "icon": "01",
