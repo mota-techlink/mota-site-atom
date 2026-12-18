@@ -382,6 +382,8 @@ const STYLES = `
 .hud-loop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.4rem;border:1px solid rgba(103,232,249,.24);border-radius:.75rem;background:rgba(6,20,26,.55)}
 .hud-loop span{color:var(--cyan);font-size:1.5rem;line-height:1}
 .hud-loop em{font-style:normal;color:var(--muted);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.3}
+.hud-sync{margin-top:.6rem}
+.hud-sync svg{display:block;width:100%;height:auto;border-radius:.7rem}
 
 /* ---- 10 validation ---- */
 .eve-top{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(.7rem,2vw,1.5rem);align-items:start}
@@ -426,6 +428,11 @@ const STYLES = `
 .inv-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#a5f3fc)}
 .inv-alloc-card p{margin:0;color:var(--muted);font-size:.62rem;line-height:1.4}
 .inv-note{margin:.4rem 0 0;color:rgba(232,246,249,.45);font-size:.6rem;line-height:1.45}
+.inv-split{margin-top:.55rem;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(.8rem,2.2vw,1.6rem)}
+.inv-ring{flex:none;width:clamp(6.5rem,15vw,10rem)}
+.inv-ring svg{display:block;width:100%;height:auto}
+.inv-split-copy em{display:block;font-style:normal;color:var(--cyan-soft);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.22rem}
+.inv-split-copy p{margin:0;color:var(--muted);font-size:.64rem;line-height:1.45}
 
 /* ---- 12 difference ---- */
 .dif-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,1.8vw,1.1rem)}
@@ -441,6 +448,8 @@ const STYLES = `
 .dif-table tbody th{color:var(--ink);font-weight:650}
 .dif-table tbody tr{transition:background-color .2s ease}
 .dif-mota-cell{color:#e6fdff;background:rgba(103,232,249,.06)}
+.dif-combo{margin-top:.6rem}
+.dif-combo svg{display:block;width:100%;max-width:24rem;height:auto;margin:.2rem auto 0}
 
 /* ---- 13 commercial ---- */
 .com-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,.28fr);gap:clamp(.8rem,2.4vw,2rem);align-items:center}
@@ -464,6 +473,8 @@ const STYLES = `
 .com-node-dim{fill:#155e75}
 .com-cross{stroke:#071318;stroke-width:1.5}
 .com-visual text{fill:rgba(232,246,249,.68);font-size:8px;font-weight:700;letter-spacing:1.2px}
+.com-loop{margin-top:.6rem}
+.com-loop svg{display:block;width:100%;max-width:20rem;height:auto;margin:.2rem auto 0}
 
 /* ---- 14 risks ---- */
 .rsk-boundary{padding:.45rem .85rem .5rem;border-top:2px solid #e8c776;border-radius:0 0 .6rem .6rem;background:rgba(232,199,118,.05)}
@@ -508,6 +519,8 @@ const STYLES = `
 .rdm-item p{margin:0;color:var(--muted);font-size:.6rem;line-height:1.38}
 .rdm-deliv{display:block;margin-top:.25rem;color:var(--cyan-soft);font-size:.58rem;line-height:1.3}
 .rdm-deliv em{font-style:normal;margin-right:.28rem;color:var(--muted);font-size:.48rem;letter-spacing:.1em;text-transform:uppercase}
+.rdm-curve{margin-top:.6rem}
+.rdm-curve svg{display:block;width:100%;height:auto;border-radius:.7rem}
 
 /* ---- 16 closing ---- */
 .cta-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(.8rem,2.6vw,2.2rem);align-items:start}
@@ -616,16 +629,23 @@ const STYLES = `
   .ed-section-14 .msc-stage,
   .ed-section-15 .msc-stage{justify-content:center;zoom:.92}
 }
-/* Large presentation canvases need a larger type scale and a centered stage. */
+/* Large presentation canvases scale the WHOLE stage uniformly via zoom, so body copy,
+   cards, labels, tables and SVG diagrams stay proportional to the page-1 h1 scale instead
+   of only the headings growing. Percentage min-height resolves against the containing block
+   divided by zoom (zoom re-anchors the percentage), so min-height:100% yields a stage that
+   exactly fills the slide vertically after zoom — no overflow, no dead bottom band.
+   safe-center keeps dense slides from clipping. */
 @media(min-width:2560px){
-  .msc-stage{width:min(92%,110rem);min-height:84.75%;padding-top:4rem;padding-bottom:3rem;justify-content:safe center;zoom:1.18}
-  .msc-heading{max-width:76rem;margin-bottom:1.5rem}
-  .msc-heading h1{font-size:clamp(3.2rem,4.7vw,5.8rem)}
-  .msc-heading h2{font-size:clamp(2.7rem,3.8vw,4.5rem)}
-  .msc-heading>p{font-size:1.15rem;max-width:74rem}
-  .ed-folio{font-size:.78rem;right:4vw;bottom:2.2rem}
+  .msc-stage{min-height:100%;padding-top:4rem;padding-bottom:3rem;justify-content:safe center;zoom:1.5}
+  .ed-folio{right:4vw;bottom:2.2rem}
   .ed-section-12 .com-visual{min-height:10rem}
   .ed-section-15 .cta-closing h3{font-size:1.1rem}
+}
+@media(min-width:3200px){
+  .msc-stage{min-height:100%;padding-top:4rem;padding-bottom:3rem;justify-content:safe center;zoom:1.85}
+}
+@media(min-width:3840px){
+  .msc-stage{min-height:100%;padding-top:4rem;padding-bottom:3rem;justify-content:safe center;zoom:2}
 }
 @media(prefers-reduced-motion:reduce){
   .msc-slide[data-state=active],.msc-slide[data-state=exiting]{animation:none}

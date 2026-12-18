@@ -9,8 +9,9 @@ import {
 import { useDeckLocale } from "@/components/pitch-deck";
 import { useContent } from "../hooks";
 import {
-  CrossingScene, DrivingScene, FlowArrow, HeroDevice, LateScene, NightGlareScene,
-  ObstacleScene, SceneFrame, StairsScene,
+  BudgetRing, ComboVenn, CrossingScene, DrivingScene, FlowArrow, FlywheelLoop,
+  GateCurve, HeroDevice, LateScene, NightGlareScene, ObstacleScene, SceneFrame,
+  StairsScene, SyncStrip,
 } from "./visuals";
 
 const HEADING_ICONS = [
@@ -624,6 +625,10 @@ function DataStory({ data }: { data: SectionData }) {
           <em>{l.loop}</em>
         </div>
       </div>
+      <div className="hud-sync">
+        <Label>{l.sync}</Label>
+        <SyncStrip items={data.sync || []} out={data.syncOut} />
+      </div>
     </>
   );
 }
@@ -726,7 +731,19 @@ function CostStory({ data }: { data: SectionData }) {
             </div>
           ))}
         </div>
-        <p className="inv-note">{data.allocationNote}</p>
+        <div className="inv-split ed-card">
+          <div className="inv-ring">
+            <BudgetRing
+              a={data.allocation[0]?.percent ?? 45}
+              b={data.allocation[1]?.percent ?? 25}
+              center={`${data.allocation[0]?.percent ?? 45}·${data.allocation[1]?.percent ?? 25}`}
+            />
+          </div>
+          <div className="inv-split-copy">
+            <em>{l.split}</em>
+            <p>{data.allocationNote}</p>
+          </div>
+        </div>
       </div>
     </>
   );
@@ -769,6 +786,15 @@ function DifferentiationStory({ data }: { data: SectionData }) {
             ))}
           </tbody>
         </table>
+      </div>
+      <div className="dif-combo">
+        <Label>{l.combination}</Label>
+        <ComboVenn
+          a={data.combo?.a}
+          b={data.combo?.b}
+          c={data.combo?.c}
+          center={data.combo?.center}
+        />
       </div>
     </>
   );
@@ -821,6 +847,10 @@ function CommercialStory({ data }: { data: SectionData }) {
             </article>
           ))}
         </div>
+      </div>
+      <div className="com-loop">
+        <Label>{l.loop}</Label>
+        <FlywheelLoop nodes={data.flywheel || []} />
       </div>
     </>
   );
@@ -906,6 +936,10 @@ function RoadmapStory({ data }: { data: SectionData }) {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="rdm-curve">
+        <Label>{l.curve}</Label>
+        <GateCurve points={data.milestones.map((m: { value: string }) => m.value)} gate={data.gateMark} />
       </div>
     </div>
   );

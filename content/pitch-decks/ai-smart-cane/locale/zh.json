@@ -803,8 +803,15 @@
       "labels": {
         "hud": "用户视角 HUD · 示例输出",
         "collect": "采集与标注",
-        "loop": "从失败中学习"
-      }
+        "loop": "从失败中学习",
+        "sync": "同步传感器流"
+      },
+      "sync": [
+        { "tag": "CAM", "label": "头戴视频" },
+        { "tag": "IMU", "label": "手杖 IMU" },
+        { "tag": "TIP", "label": "杖尖触地" }
+      ],
+      "syncOut": "对齐数据集"
     },
     {
       "badge": "09 · 训练路径",
@@ -954,7 +961,8 @@
         "stages": "开发投入范围 · 约合美元",
         "allocation": "首期建议投入比例",
         "note": "规划估算",
-        "stageTag": "阶段"
+        "stageTag": "阶段",
+        "split": "首期投入拆分"
       }
     },
     {
@@ -1011,7 +1019,14 @@
         "dimension": "能力维度",
         "limitations": "单一方式的局限",
         "approach": "MOTA 的路径",
-        "better": "部分 / 具备"
+        "better": "部分 / 具备",
+        "combination": "组合价值"
+      },
+      "combo": {
+        "a": "触地",
+        "b": "视觉",
+        "c": "决策",
+        "center": "MOTA"
       }
     },
     {
@@ -1059,8 +1074,10 @@
       ],
       "labels": {
         "path": "伙伴驱动的路径",
-        "partners": "潜在伙伴群体"
-      }
+        "partners": "潜在伙伴群体",
+        "loop": "验证闭环"
+      },
+      "flywheel": ["伙伴", "共创", "实地验证", "规模化"]
     },
     {
       "badge": "13 · 风险和边界",
@@ -1146,8 +1163,10 @@
       "labels": {
         "path": "走向证据的路径",
         "gate": "门禁",
-        "deliverable": "交付物"
-      }
+        "deliverable": "交付物",
+        "curve": "证据曲线"
+      },
+      "gateMark": "现场验证门禁"
     },
     {
       "badge": "15 · 下一步",

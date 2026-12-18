@@ -803,8 +803,15 @@
       "labels": {
         "hud": "USER-VIEW HUD · SAMPLE OUTPUTS",
         "collect": "COLLECT AND LABEL",
-        "loop": "LEARN FROM FAILURE"
-      }
+        "loop": "LEARN FROM FAILURE",
+        "sync": "SYNCED SENSOR STREAMS"
+      },
+      "sync": [
+        { "tag": "CAM", "label": "Head-worn video" },
+        { "tag": "IMU", "label": "Cane IMU" },
+        { "tag": "TIP", "label": "Tip contact" }
+      ],
+      "syncOut": "Aligned dataset"
     },
     {
       "badge": "09 · Training path",
@@ -954,7 +961,8 @@
         "stages": "DEVELOPMENT RANGES · APPROX. USD",
         "allocation": "SUGGESTED FIRST-PHASE ALLOCATION",
         "note": "PLANNING ESTIMATE",
-        "stageTag": "STAGE"
+        "stageTag": "STAGE",
+        "split": "FIRST-PHASE SPLIT"
       }
     },
     {
@@ -1011,7 +1019,14 @@
         "dimension": "CAPABILITY",
         "limitations": "SINGLE-MODE LIMITATIONS",
         "approach": "THE MOTA APPROACH",
-        "better": "PARTIAL / YES"
+        "better": "PARTIAL / YES",
+        "combination": "THE COMBINATION"
+      },
+      "combo": {
+        "a": "CONTACT",
+        "b": "VISION",
+        "c": "DECISION",
+        "center": "MOTA"
       }
     },
     {
@@ -1059,8 +1074,10 @@
       ],
       "labels": {
         "path": "PARTNER-LED PATH",
-        "partners": "POTENTIAL PARTNER GROUPS"
-      }
+        "partners": "POTENTIAL PARTNER GROUPS",
+        "loop": "VALIDATION LOOP"
+      },
+      "flywheel": ["PARTNER", "CO-DESIGN", "FIELD TEST", "SCALE"]
     },
     {
       "badge": "13 · Risks and boundaries",
@@ -1146,8 +1163,10 @@
       "labels": {
         "path": "THE PATH TO EVIDENCE",
         "gate": "GATE",
-        "deliverable": "DELIVERABLE"
-      }
+        "deliverable": "DELIVERABLE",
+        "curve": "EVIDENCE CURVE"
+      },
+      "gateMark": "FIELD VALIDATION GATE"
     },
     {
       "badge": "15 · Next step",

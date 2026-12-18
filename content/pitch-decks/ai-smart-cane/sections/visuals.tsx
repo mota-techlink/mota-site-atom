@@ -463,3 +463,142 @@ export function FlowArrow({ className = "", vertical = false }: { className?: st
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Data page — synchronized sensor streams (p9)                       */
+/* ------------------------------------------------------------------ */
+
+export function SyncStrip({ items, out }: { items: { tag: string; label: string }[]; out: string }) {
+  const dots = ["#67e8f9", "#fbbf24", "#a5f3fc"];
+  return (
+    <svg viewBox="0 0 460 92" role="img" aria-label={out}>
+      <rect x="0" y="0" width="460" height="92" rx="10" fill="rgba(6,20,26,.45)" stroke="rgba(103,232,249,.22)" />
+      {items.map((s, i) => {
+        const x = 26 + i * 82;
+        return (
+          <g key={s.tag}>
+            <rect x={x} y="22" width="64" height="48" rx="8" fill="rgba(4,16,20,.8)" stroke="rgba(103,232,249,.35)" />
+            <circle cx={x + 12} cy="34" r="3.2" fill={dots[i % 3]} />
+            <text x={x + 20} y="37" fill="#a5f3fc" fontSize="8.5" fontWeight="700" letterSpacing="1">{s.tag}</text>
+            <text x={x + 32} y="58" textAnchor="middle" fill="rgba(232,246,249,.72)" fontSize="7">{s.label}</text>
+            <path d={`M${x + 64} 46h14`} stroke="#67e8f9" strokeWidth="1.4" fill="none" />
+            <path d={`M${x + 73} 43l5 3-5 3`} fill="none" stroke="#67e8f9" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      })}
+      <rect x="302" y="22" width="132" height="48" rx="8" fill="rgba(103,232,249,.1)" stroke="#67e8f9" strokeWidth="1.4" />
+      <path d="M316 42v8M312 46h8" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" />
+      <text x="330" y="44" fill="#e2e8f0" fontSize="9.5" fontWeight="700" letterSpacing=".5">{out}</text>
+      <text x="330" y="58" fill="rgba(232,246,249,.55)" fontSize="7">TIMESTAMPED · ONE VIEW</text>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Investment page — allocation donut (p11)                           */
+/* ------------------------------------------------------------------ */
+
+export function BudgetRing({ a, b, center }: { a: number; b: number; center: string }) {
+  const rest = Math.max(0, 100 - a - b);
+  const seg = (start: number, pct: number, color: string, key: string) => (
+    <circle
+      key={key}
+      cx="70" cy="70" r="52"
+      fill="none"
+      stroke={color}
+      strokeWidth="15"
+      strokeLinecap="round"
+      pathLength={100}
+      strokeDasharray={`${pct} ${100 - pct}`}
+      strokeDashoffset={-start}
+      transform="rotate(-90 70 70)"
+    />
+  );
+  return (
+    <svg viewBox="0 0 140 140" role="img" aria-label={center}>
+      <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(232,246,249,.08)" strokeWidth="15" />
+      {seg(0, a, "#67e8f9", "a")}
+      {seg(a, b, "#fbbf24", "b")}
+      {seg(a + b, rest, "rgba(103,232,249,.16)", "rest")}
+      <text x="70" y="66" textAnchor="middle" fill="#f7fbfc" fontSize="16" fontWeight="700" letterSpacing="-.5">{center}</text>
+      <text x="70" y="82" textAnchor="middle" fill="rgba(232,246,249,.5)" fontSize="7.5" letterSpacing="1">SPLIT</text>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Difference page — combination Venn (p12)                            */
+/* ------------------------------------------------------------------ */
+
+export function ComboVenn({ a, b, c, center }: { a: string; b: string; c: string; center: string }) {
+  return (
+    <svg viewBox="0 0 220 150" role="img" aria-label={`${a} + ${b} + ${c} = ${center}`}>
+      <circle cx="78" cy="78" r="46" fill="rgba(103,232,249,.16)" stroke="#67e8f9" strokeWidth="1.2" />
+      <circle cx="142" cy="78" r="46" fill="rgba(251,191,36,.14)" stroke="#fbbf24" strokeWidth="1.2" />
+      <circle cx="110" cy="52" r="46" fill="rgba(148,163,184,.18)" stroke="#94a3b8" strokeWidth="1.2" />
+      <text x="40" y="118" textAnchor="middle" fill="#a5f3fc" fontSize="8" fontWeight="700" letterSpacing="1">{a}</text>
+      <text x="180" y="118" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700" letterSpacing="1">{b}</text>
+      <text x="110" y="20" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontWeight="700" letterSpacing="1">{c}</text>
+      <text x="110" y="80" textAnchor="middle" fill="#f7fbfc" fontSize="13" fontWeight="750" letterSpacing=".5">{center}</text>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Commercial page — validation flywheel (p13)                         */
+/* ------------------------------------------------------------------ */
+
+export function FlywheelLoop({ nodes }: { nodes: string[] }) {
+  const pos: { x: number; y: number; t: "middle" | "end" | "start" }[] = [
+    { x: 110, y: 22, t: "middle" },
+    { x: 196, y: 75, t: "end" },
+    { x: 110, y: 128, t: "middle" },
+    { x: 24, y: 75, t: "start" },
+  ];
+  const pts = [
+    { x: 110, y: 40 },
+    { x: 178, y: 75 },
+    { x: 110, y: 110 },
+    { x: 42, y: 75 },
+  ];
+  return (
+    <svg viewBox="0 0 220 150" role="img" aria-label={nodes.join(" → ")}>
+      <circle cx="110" cy="75" r="46" fill="none" stroke="rgba(103,232,249,.2)" strokeWidth="1.2" strokeDasharray="3 4" />
+      <path d="M150 48a46 46 0 0 1 0 54" fill="none" stroke="#67e8f9" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M157 78l-7-6" fill="none" stroke="#67e8f9" strokeWidth="1.6" strokeLinecap="round" />
+      {pts.map((p, i) => (
+        <g key={i}>
+          <circle cx={p.x} cy={p.y} r="7" fill="rgba(4,16,20,.9)" stroke={i === 0 ? "#67e8f9" : "rgba(103,232,249,.4)"} strokeWidth="1.4" />
+          <circle cx={p.x} cy={p.y} r="2.4" fill="#a5f3fc" />
+        </g>
+      ))}
+      {pos.map((p, i) => (
+        <text key={i} x={p.x} y={p.y} textAnchor={p.t} fill="rgba(232,246,249,.8)" fontSize="7.5" fontWeight="700" letterSpacing=".5">{nodes[i]}</text>
+      ))}
+      <text x="110" y="75" textAnchor="middle" fill="#f7fbfc" fontSize="8.5" fontWeight="750" letterSpacing=".5">VALIDATE</text>
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Roadmap page — evidence curve with gate (p15)                       */
+/* ------------------------------------------------------------------ */
+
+export function GateCurve({ points, gate }: { points: string[]; gate: string }) {
+  const xs = [46, 168, 290, 412];
+  const yLine = 74;
+  return (
+    <svg viewBox="0 0 460 108" role="img" aria-label={gate}>
+      <path d="M46 78C150 78 168 40 290 40C350 40 370 60 412 60" fill="none" stroke="rgba(103,232,249,.5)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M290 40V16" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
+      <path d="M290 16h30l-9-6M320 16l-9 6" stroke="#fbbf24" strokeWidth="1.3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="330" y="19" fill="#fbbf24" fontSize="7.5" fontWeight="700" letterSpacing=".5">{gate}</text>
+      {xs.map((x, i) => (
+        <g key={i}>
+          <circle cx={x} cy={i === 2 ? 40 : (i === 0 ? 78 : 60)} r={i === 2 ? 8 : 6} fill={i === 2 ? "rgba(251,191,36,.22)" : "rgba(103,232,249,.16)"} stroke={i === 2 ? "#fbbf24" : "#67e8f9"} strokeWidth="1.4" />
+          <text x={x} y={yLine + 22} textAnchor="middle" fill="rgba(232,246,249,.85)" fontSize="8" fontWeight="700" letterSpacing=".5">{points[i]}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
